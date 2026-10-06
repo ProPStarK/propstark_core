@@ -1,6 +1,6 @@
 """Analysis and display helpers for the ProPStarK program."""
 
-import importlib.metadata
+from importlib.metadata import PackageNotFoundError, version
 
 from .archive import list_observations, load_observations_csv, query_proposal_id
 from .pointings import plot_pointings, pst_to_ds9_fk5_regions
@@ -46,7 +46,9 @@ __all__ = [
     "select_semester_columns",
     "survey_progress_dataframe",
 ]
+
 try:
-    from ._version import __version__
-except ImportError:
-    __version__ = importlib.metadata.version("propstark-core")
+    __version__ = version("propstark-core")
+except PackageNotFoundError:
+    # package is not installed
+    pass
