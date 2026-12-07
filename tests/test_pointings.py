@@ -50,6 +50,22 @@ def test_pst_to_ds9_fk5_regions_rejects_file_without_pointings(tmp_path) -> None
         pointings.pst_to_ds9_fk5_regions(pst_path)
 
 
+def test_estimate_imaging_geometry_returns_initial_guess(tmp_path) -> None:
+    pst_path = tmp_path / "pointings.pst"
+    pst_path.write_text(
+        "A;A;Equatorial;J2000;3:44:14.925;31:58:08.543;\n"
+        "B;B;Equatorial;J2000;3:44:15.649;31:59:00.850;\n",
+        encoding="utf-8",
+    )
+
+    estimate = pointings.estimate_imaging_geometry(pst_path)
+
+    assert estimate["cell"] == "1arcsec"
+    assert estimate["status"] == "initial_estimate"
+    assert len(estimate["imsize"]) == 2
+    assert estimate["phasecenter"].lon.hour == pytest.approx(3.73758, abs=1e-4)
+
+
 def test_pointings_on_image_filters_low_and_out_of_bounds_points() -> None:
     header = make_wcs_header()
     wcs = WCS(header)

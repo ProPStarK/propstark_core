@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from math import ceil, cos, radians
 from pathlib import Path
 
 import astropy.units as u
@@ -16,6 +17,82 @@ from astropy.visualization.wcsaxes import add_beam, add_scalebar
 from astropy.wcs import WCS
 from matplotlib.axes import Axes
 from mosaic_proposal_helper import plotting
+
+
+def estimate_imaging_geometry(
+    pst_path: str | Path,
+    *,
+    cell_arcsec: float = 1.0,
+    pointing_radius_arcsec: float = 53.113,
+    margin_pixels: int = 20,
+) -> dict[str, object]:
+    """Return an initial phase center and image size from a PST file.
+
+    The estimate uses the spherical mean of the pointing coordinates and a
+    bounding footprint expanded by the nominal pointing radius and margin.
+    Dimensions are rounded to numbers with prime factors only from 2, 3, 5.
+    No files are modified.
+    """
+    pst_path = Path(pst_path)
+    coordinates: list[SkyCoord] = []
+    with pst_path.open(encoding="utf-8") as input_file:
+        for raw_line in input_file:
+            fields = [field.strip() for field in raw_line.split(";")]
+            if len(fields) < 6:
+                continue
+            try:
+                coordinates.append(
+                    SkyCoord(fields[4], fields[5], unit=(u.hourangle, u.deg))
+                )
+            except ValueError:
+                continue
+    if not coordinates:
+        raise ValueError(f"No valid pointings found in PST file: {pst_path}")
+
+    vectors = np.array(
+        [
+            [
+                np.cos(pointing.dec.radian) * np.cos(pointing.ra.radian),
+                np.cos(pointing.dec.radian) * np.sin(pointing.ra.radian),
+                np.sin(pointing.dec.radian),
+            ]
+            for pointing in coordinates
+        ]
+    ).mean(axis=0)
+    phasecenter = SkyCoord(
+        x=vectors[0], y=vectors[1], z=vectors[2],
+        representation_type="cartesian", frame="icrs",
+    )
+    ras = np.array([pointing.ra.deg for pointing in coordinates])
+    decs = np.array([pointing.dec.deg for pointing in coordinates])
+    width = ceil(
+        ((ras.max() - ras.min())
+         * cos(radians(phasecenter.spherical.lat.deg))
+         * 3600
+         + 2 * pointing_radius_arcsec) / cell_arcsec
+    ) + margin_pixels
+    height = ceil(
+        ((decs.max() - decs.min()) * 3600 + 2 * pointing_radius_arcsec)
+        / cell_arcsec
+    ) + margin_pixels
+
+    def smooth_size(value: int) -> int:
+        while True:
+            remainder = value
+            for prime in (2, 3, 5):
+                while remainder % prime == 0:
+                    remainder //= prime
+            if remainder == 1:
+                return value
+            value += 1
+
+    return {
+        "phasecenter": phasecenter.spherical,
+        "imsize": [smooth_size(width), smooth_size(height)],
+        "cell": f"{cell_arcsec:g}arcsec",
+        "source": str(pst_path),
+        "status": "initial_estimate",
+    }
 
 
 def pst_to_ds9_fk5_regions(

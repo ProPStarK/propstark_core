@@ -3,7 +3,38 @@
 from importlib.metadata import PackageNotFoundError, version
 
 from .archive import list_observations, load_observations_csv, query_proposal_id
-from .pointings import plot_pointings, pst_to_ds9_fk5_regions
+from .imaging_config import (
+    ConfigurationError,
+    load_imaging_config,
+    resolve_source_line,
+    safe_identifier,
+)
+from .casa_imaging import (
+    CasaImagingError,
+    TcleanConfig,
+    build_tclean_kwargs,
+    casa_version,
+    export_image_products,
+    run_tclean,
+)
+from .imaging_inventory import (
+    InventoryError,
+    SourceLineInventory,
+    inventory_source_line,
+    require_measurement_sets,
+)
+from .noise_mask import (
+    NoiseMaskWarning,
+    clean_threshold,
+    estimate_rms,
+    export_mask_fits,
+    generate_mask,
+)
+from .pointings import (
+    estimate_imaging_geometry,
+    plot_pointings,
+    pst_to_ds9_fk5_regions,
+)
 from .survey import (
     REGION_DISTANCES,
     SEMESTER_START_DATES,
@@ -30,6 +61,12 @@ __all__ = [
     "SOURCE_SB_MAPPINGS",
     "assign_source_and_semester",
     "compute_cumulative_observed_time",
+    "ConfigurationError",
+    "CasaImagingError",
+    "NoiseMaskWarning",
+    "casa_version",
+    "estimate_imaging_geometry",
+    "InventoryError",
     "extract_sb_id",
     "get_planned_observations",
     "get_region_distance",
@@ -40,9 +77,23 @@ __all__ = [
     "load_sessions",
     "planned_obs",
     "planned_observations_dataframe",
+    "SourceLineInventory",
+    "TcleanConfig",
     "plot_pointings",
     "pst_to_ds9_fk5_regions",
     "query_proposal_id",
+    "inventory_source_line",
+    "load_imaging_config",
+    "require_measurement_sets",
+    "resolve_source_line",
+    "safe_identifier",
+    "build_tclean_kwargs",
+    "clean_threshold",
+    "estimate_rms",
+    "export_mask_fits",
+    "generate_mask",
+    "export_image_products",
+    "run_tclean",
     "select_semester_columns",
     "survey_progress_dataframe",
 ]
