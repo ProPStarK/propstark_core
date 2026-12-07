@@ -106,3 +106,12 @@ def export_image_products(
             dropdeg=True,
         )
     return products
+
+
+def export_casa_mask(
+    exportfits: Callable[..., Any], *, mask_image: str | Path, output_path: str | Path
+) -> Path:
+    """Export a retained CASA mask image to FITS."""
+    output_path = Path(output_path)
+    exportfits(imagename=str(mask_image), fitsimage=str(output_path), overwrite=True, dropstokes=True, dropdeg=True)
+    return output_path

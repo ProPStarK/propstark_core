@@ -10,6 +10,10 @@
 - Imaging defaults from `image_cubes.py`: mosaic gridder, natural weighting, `parallel=True`, LSRK output, and multiscale scales `[0, 4, 12]`.
 - `casa_imaging.py` provides same-session task adapters without importing CASA in regular Python; CASA 6.7 supplies the task callables at runtime.
 - `noise_mask.py` provides regular-Python RMS, threshold, Boolean-mask, and FITS-mask utilities; persistence and CASA mask integration belong in the manifest/workflow layers.
+- `gbt_preparation.py` provides the GBT preparation orchestration and metadata/unit validation; SpectralCube/reproject/CASA-specific operations are injected as adapters.
+- `short_spacing.py` isolates uvcombine, model-image feathering, and CASA `sdintimaging` strategies with method-specific unit validation.
+- `comparison.py` computes the agreed peak, moment-0, regional-sum, and GBT-recovery metrics with shape and region validation.
+- `workflow.py` provides local source-line batch execution, logging, and manifest fingerprint checks; scheduler-specific parallelism remains future work.
 - Product export and retention should adapt `export_residuals.py` without retaining shell-based deletion as package behavior.
 
 ## Proposed module boundaries

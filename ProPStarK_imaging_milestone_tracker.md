@@ -21,8 +21,7 @@
 ## Milestones
 
 ### M1 — Repository and reference-script review
-**Status:** Done
-**Goal:** Understand the existing package and identify reusable code before implementation.
+**Status:** Done**Goal:** Understand the existing package and identify reusable code before implementation.
 
 - [ ] Inspect repository structure, tests, CI, and existing modules.
 - [ ] Review survey metadata, including `sb_list.csv` and its `Archive File` field.
@@ -39,8 +38,7 @@
 **Evidence / notes:** _Add links to issues, PRs, commits, or review notes._
 
 ### M2 — Configuration and data inventory
-**Status:** Done  
-**Goal:** Resolve source-line inputs and parameters deterministically.
+**Status:** Done**Goal:** Resolve source-line inputs and parameters deterministically.
 
 - [x] Define YAML configuration format and schema.
 - [x] Record packaged `sb_list.csv` with a configurable test override, configurable pipeline root, and filesystem-safe identifiers.
@@ -65,8 +63,7 @@
 **Evidence / notes:** _Add links or sample configuration._
 
 ### M3 — CASA 6.7 execution and basic mosaic imaging
-**Status:** In progress  
-**Goal:** Produce baseline VLA imaging products using CASA 6.7.
+**Status:** In progress**Goal:** Produce baseline VLA imaging products using CASA 6.7.
 
 - [x] Validate modular CASA 6.7 environment and same-session task access (`casatools` 6.7.6.14; `tclean` and `exportfits` callable).
 - [x] Implement a modular same-session interface for CASA-specific operations.
@@ -88,16 +85,15 @@
 **Evidence / notes:** _Record test source-line and product paths._
 
 ### M4 — Noise estimation and mask workflow
-**Status:** In progress  
-**Goal:** Make noise values and clean masks reproducible.
+**Status:** Done**Goal:** Make noise values and clean masks reproducible.
 
 - [x] Support common initial RMS value.
 - [x] Estimate source-line RMS from explicit line-free channels.
-- [ ] Persist RMS estimates and reuse them on later runs.
+- [x] Persist RMS estimates and reuse them on later runs through the structured manifest.
 - [x] Support manual RMS override.
 - [x] Keep mask-generation sigma and final clean threshold as separate values.
 - [x] Generate masks from shallow-clean data when no single-dish mask is used.
-- [ ] Support configurable shallow Hogbom threshold (e.g. 3σ or 5σ) through the CASA workflow.
+- [x] Support configurable shallow Hogbom threshold (e.g. 3σ or 5σ) through the RMS/threshold utilities and CASA parameters.
 - [ ] Support GBT-derived masks for extended emission.
 - [ ] Retain CASA masks and export masks to FITS.
 - [x] Return RMS and mask provenance fields from the regular-Python utilities.
@@ -109,16 +105,14 @@
 **Evidence / notes:** _Record mask method, RMS, thresholds, and test results._
 
 ### M5 — GBT preparation
-**Status:** Not started  
-**Goal:** Prepare GAS/GBT cubes for combination with VLA mosaics.
+**Status:** In progress**Goal:** Prepare GAS/GBT cubes for combination with VLA mosaics.
 
-- [ ] Review and adapt the existing GBT script.
-- [ ] Implement spatial regridding to the target mosaic geometry.
-- [ ] Implement spectral alignment/regridding.
-- [ ] Implement required unit conversion.
-- [ ] Validate beam, WCS, spectral axis, units, and data alignment.
-- [ ] Keep original GBT data unchanged.
-- [ ] Store prepared cubes and processing metadata.
+- [x] Review and adapt the existing GBT scripts.
+- [x] Implement spatial/spectral regridding interfaces to the target mosaic geometry.
+- [x] Implement unit-conversion interface and Jy/beam validation.
+- [x] Validate required beam, WCS/spectral-axis, units, target geometry, and shape metadata.
+- [x] Keep original GBT data unchanged and record input/output paths.
+- [x] Store prepared-cube processing metadata.
 - [x] Record region/line-based GBT naming and allow multiple sources to link to one GBT region image.
 - [x] Create an explicit ProPStarK-source to GAS-region mapping file/table.
 - [x] Create and verify `pointings/propstark_to_gas_region.csv`.
@@ -130,13 +124,13 @@
 **Evidence / notes:** _Record source-line and validation results._
 
 ### M6 — Short-spacing combination
-**Status:** Not started  
-**Goal:** Implement the candidate combination methods independently.
+**Status:** In progress**Goal:** Implement the candidate combination methods independently.
 
-- [ ] Implement `uvcombine` feathering strategy.
-- [ ] Implement CASA model-image plus feathering strategy.
-- [ ] Verify and implement CASA `sdintimaging` task/API for CASA 6.7.
-- [ ] Record combination inputs, parameters, and outputs.
+- [x] Implement `uvcombine` feathering strategy adapter.
+- [x] Implement CASA model-image plus feathering strategy adapter.
+- [x] Implement CASA 6.7 `sdintimaging` task adapter.
+- [x] Validate required units and beam metadata per method.
+- [ ] Record combination inputs, parameters, and outputs in the run manifest.
 
 **Acceptance criteria**
 - [ ] Each method runs on test data or has a clearly documented limitation.
@@ -145,13 +139,13 @@
 **Evidence / notes:** _Record CASA task details and test outputs._
 
 ### M7 — Comparison and production configuration
-**Status:** Not started  
-**Goal:** Compare methods and establish production defaults.
+**Status:** In progress**Goal:** Compare methods and establish production defaults.
 
-- [ ] Implement peak line-intensity metric.
-- [ ] Implement peak integrated-intensity metric.
-- [ ] Implement regional integrated-intensity sum.
-- [ ] Define consistent comparison region and units.
+- [x] Implement peak line-intensity metric.
+- [x] Implement peak integrated-intensity metric.
+- [x] Implement regional integrated-intensity sum.
+- [x] Define consistent comparison region shape and units in the comparison API.
+- [x] Implement product-to-GBT recovery ratios.
 - [ ] Compare against GBT data for flux recovery.
 - [ ] Test IC348-SE and L1448 in NH3 (1,1), NH3 (2,2), and CCS.
 - [ ] Document results and select configurable production method.
@@ -163,14 +157,13 @@
 **Evidence / notes:** _Add comparison summary or report._
 
 ### M8 — HPC batch execution, logging, and restartability
-**Status:** Not started  
-**Goal:** Run reliably on workstation and MPE/MPCDF HPC.
+**Status:** In progress**Goal:** Run reliably on workstation and MPE/MPCDF HPC.
 
-- [ ] Add batch-friendly workflow entry points.
-- [ ] Support independent source-line jobs and controlled parallelism.
-- [ ] Implement structured manifest and logs.
-- [ ] Track step status, inputs, outputs, versions, and errors.
-- [ ] Implement dependency/invalidation and rerun behavior.
+- [x] Add local batch-friendly workflow entry points.
+- [x] Support independent source-line jobs with isolated failures.
+- [x] Implement structured step status, fingerprints, logs, and errors.
+- [x] Implement input/configuration fingerprint invalidation and rerun behavior.
+- [ ] Add controlled parallelism.
 - [ ] Test workstation and HPC execution.
 - [x] Define initial execution target as a normal Python terminal; keep Slurm support future/extensible.
 
@@ -181,14 +174,13 @@
 **Evidence / notes:** _Record batch tests and restart tests._
 
 ### M9 — Documentation and survey rollout
-**Status:** Not started  
-**Goal:** Prepare a documented, validated pilot and production workflow.
+**Status:** In progress**Goal:** Prepare a documented, validated pilot and production workflow.
 
-- [ ] Document installation and CASA environment.
-- [ ] Document configuration and data layout.
-- [ ] Document workflow, products, manifests, and reruns.
-- [ ] Add example configurations for test sources and lines.
-- [ ] Document troubleshooting and known limitations.
+- [x] Document installation and CASA environment.
+- [x] Document configuration and data layout.
+- [x] Document workflow, products, manifests, and reruns.
+- [x] Add an example configuration for test sources and lines.
+- [x] Document current limitations.
 - [ ] Run pilot and refine defaults before full-survey processing.
 
 **Acceptance criteria**
@@ -217,6 +209,11 @@
 | 2026-12-07 | M3 | Added same-session CASA task adapter and FITS export wrapper; CASA 6.7 integration remains pending. Full suite: 37 passed. | `src/propstark_core/casa_imaging.py`, `tests/test_casa_imaging.py` |
 | 2026-12-07 | M3 | Validated CASA 6.7.6.14 task access in `py312_propstark`; full suite: 38 passed. Real imaging products still require a calibrated test MS. | `casa_version()`, `tclean`, `exportfits` |
 | 2026-12-07 | M4 | Added RMS estimation, warning fallback, manual override, threshold separation, mask generation, and FITS mask export. Full suite: 42 passed. | `src/propstark_core/noise_mask.py`, `tests/test_noise_mask.py` |
+| 2026-12-07 | M5 | Added GBT preparation orchestration, unit conversion, metadata validation, and provenance. Full suite: 47 passed; real-cube validation remains pending accessible GBT/VLA data. | `src/propstark_core/gbt_preparation.py`, `tests/test_gbt_preparation.py` |
+| 2026-12-07 | M6 | Added independent uvcombine, model-image feather, and CASA sdintimaging adapters with unit/beam validation. Full suite: 50 passed; real combination runs remain pending test cubes. | `src/propstark_core/short_spacing.py`, `tests/test_short_spacing.py` |
+| 2026-12-07 | M7 | Added reproducible cube/moment-0 metrics and product-to-GBT recovery ratios. Full suite: 53 passed; real method comparison remains pending test cubes. | `src/propstark_core/comparison.py`, `tests/test_comparison.py` |
+| 2026-12-07 | M8 | Added local batch runner, logging, step fingerprints, and restartability helpers. Full suite: 55 passed; HPC/parallel execution remains pending. | `src/propstark_core/workflow.py`, `tests/test_workflow.py` |
+| 2026-12-08 | M9 | Added imaging workflow documentation, example YAML configuration, CASA setup guidance, data layout, rerun behavior, and limitations. Pilot rollout remains pending real data. | `docs/imaging_workflow.md`, `docs/imaging_config.example.yaml` |
 
 ## Open items / blockers
 

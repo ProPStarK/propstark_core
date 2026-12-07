@@ -14,6 +14,7 @@ from .casa_imaging import (
     TcleanConfig,
     build_tclean_kwargs,
     casa_version,
+    export_casa_mask,
     export_image_products,
     run_tclean,
 )
@@ -29,6 +30,30 @@ from .noise_mask import (
     estimate_rms,
     export_mask_fits,
     generate_mask,
+)
+from .imaging_manifest import load_manifest, record_noise_mask, save_manifest
+from .gbt_preparation import (
+    GbtPreparationConfig,
+    GbtPreparationError,
+    convert_brightness_unit,
+    prepare_gbt_cube,
+    validate_prepared_cube,
+)
+from .short_spacing import (
+    CombinationInputs,
+    ShortSpacingError,
+    run_model_feather,
+    run_sdintimaging,
+    run_uvcombine,
+    validate_combination_inputs,
+)
+from .comparison import ComparisonError, compare_to_gbt, compute_metrics, moment0
+from .workflow import (
+    configure_job_logger,
+    fingerprint,
+    record_step,
+    run_source_line_jobs,
+    step_is_valid,
 )
 from .pointings import (
     estimate_imaging_geometry,
@@ -62,6 +87,11 @@ __all__ = [
     "assign_source_and_semester",
     "compute_cumulative_observed_time",
     "ConfigurationError",
+    "GbtPreparationConfig",
+    "GbtPreparationError",
+    "CombinationInputs",
+    "ComparisonError",
+    "ShortSpacingError",
     "CasaImagingError",
     "NoiseMaskWarning",
     "casa_version",
@@ -91,9 +121,28 @@ __all__ = [
     "clean_threshold",
     "estimate_rms",
     "export_mask_fits",
+    "export_casa_mask",
     "generate_mask",
+    "convert_brightness_unit",
+    "prepare_gbt_cube",
+    "validate_prepared_cube",
+    "run_model_feather",
+    "run_sdintimaging",
+    "run_uvcombine",
+    "validate_combination_inputs",
+    "compare_to_gbt",
+    "compute_metrics",
+    "moment0",
+    "configure_job_logger",
+    "fingerprint",
+    "record_step",
+    "run_source_line_jobs",
+    "step_is_valid",
     "export_image_products",
     "run_tclean",
+    "load_manifest",
+    "record_noise_mask",
+    "save_manifest",
     "select_semester_columns",
     "survey_progress_dataframe",
 ]

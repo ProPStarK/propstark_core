@@ -78,6 +78,13 @@ The complete worked example remains in [pointings/image_overlay.ipynb](pointings
 
 The scheduling-block list is included in installed distributions and can be read with `propstark_core.load_observations_csv()`.
 
+## Imaging documentation
+
+See [docs/imaging_workflow.md](docs/imaging_workflow.md) for the imaging
+configuration, data layout, CASA workflow, manifests, reruns, and current
+limitations. An example configuration is provided at
+[docs/imaging_config.example.yaml](docs/imaging_config.example.yaml).
+
 ## Survey progress
 Generate survey-progress figures with:
 ```python
