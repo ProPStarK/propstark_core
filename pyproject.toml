@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "setuptools-scm >= 8"]
+requires = ["setuptools>=80", "setuptools-scm >= 9.2"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -37,7 +37,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest"]
+test = ["pytest", "pytest-cov"]
 
 [tool.setuptools_scm]
 version_file = "src/propstark_core/_version.py"
@@ -52,7 +52,11 @@ propstark_core = ["data/*.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = ["--ignore=src/propstark_core/_version.py"]
+addopts = [
+    "--ignore=src/propstark_core/_version.py",
+    "--cov=propstark_core",
+    "--cov-branch",
+]
 
 [tool.coverage.run]
 branch = true
