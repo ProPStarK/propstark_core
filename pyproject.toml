@@ -37,7 +37,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest"]
+test = ["pytest", "pytest-cov"]
 
 [tool.setuptools_scm]
 version_file = "src/propstark_core/_version.py"

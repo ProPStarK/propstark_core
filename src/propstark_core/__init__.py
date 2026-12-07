@@ -50,5 +50,4 @@ __all__ = [
 try:
     __version__ = version("propstark-core")
 except PackageNotFoundError:
-    # package is not installed
-    pass
+    from ._version import __version__
