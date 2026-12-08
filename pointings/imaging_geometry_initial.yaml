@@ -1,0 +1,182 @@
+# Initial imaging geometry estimates from VLA pointing files.
+# Estimates include a 53.113 arcsec nominal pointing radius and 20-pixel margin.
+cell: 1arcsec
+pointing_radius_arcsec: 53.113
+margin_pixels: 20
+estimates:
+  B18-A:
+    phasecenter: 'J2000 04:35:36.80 +24:09:14.96'
+    imsize: [265, 286]
+    source: 'pointings/B18-A_pointings.pst'
+    status: initial_estimate
+  B18-B:
+    phasecenter: 'J2000 04:32:46.60 +24:24:31.68'
+    imsize: [265, 445]
+    source: 'pointings/B18-B_pointings.pst'
+    status: initial_estimate
+  B18-C:
+    phasecenter: 'J2000 04:31:56.31 +24:32:27.29'
+    imsize: [265, 286]
+    source: 'pointings/B18-C_pointings.pst'
+    status: initial_estimate
+  B18-D:
+    phasecenter: 'J2000 04:29:23.13 +24:34:50.32'
+    imsize: [219, 286]
+    source: 'pointings/B18-D_pointings.pst'
+    status: initial_estimate
+  B59:
+    phasecenter: 'J2000 17:11:20.53 -27:26:32.55'
+    imsize: [233, 219]
+    source: 'pointings/B59_pointings.pst'
+    status: initial_estimate
+  Barnard1:
+    phasecenter: 'J2000 03:33:12.03 +31:06:33.16'
+    imsize: [625, 576]
+    source: 'pointings/Barnard1_pointings.pst'
+    status: initial_estimate
+  CrA_East:
+    phasecenter: 'J2000 19:10:18.30 -37:08:15.50'
+    imsize: [233, 219]
+    source: 'pointings/CrA_East_pointings.pst'
+    status: initial_estimate
+  CrA_West:
+    phasecenter: 'J2000 19:01:48.75 -36:56:47.52'
+    imsize: [336, 354]
+    source: 'pointings/CrA_West_pointings.pst'
+    status: initial_estimate
+  IC348-Main:
+    phasecenter: 'J2000 03:43:53.03 +32:02:16.43'
+    imsize: [541, 392]
+    source: 'pointings/IC348-Main_pointings.pst'
+    status: initial_estimate
+  IC348-SE:
+    phasecenter: 'J2000 03:44:18.80 +31:59:07.27'
+    imsize: [236, 231]
+    source: 'pointings/IC348-SE_pointings.pst'
+    status: initial_estimate
+  IRAS16293:
+    phasecenter: 'J2000 16:32:26.04 -24:28:53.15'
+    imsize: [265, 233]
+    source: 'pointings/IRAS16293_pointings.pst'
+    status: initial_estimate
+  L1228:
+    phasecenter: 'J2000 20:57:16.20 +77:35:56.33'
+    imsize: [286, 265]
+    source: 'pointings/L1228_pointings.pst'
+    status: initial_estimate
+  L1251-A:
+    phasecenter: 'J2000 22:30:32.90 +75:13:31.80'
+    imsize: [632, 260]
+    source: 'pointings/L1251-A_pointings.pst'
+    status: initial_estimate
+  L1251-B:
+    phasecenter: 'J2000 22:38:50.85 +75:11:20.72'
+    imsize: [633, 366]
+    source: 'pointings/L1251-B_pointings.pst'
+    status: initial_estimate
+  L1448:
+    phasecenter: 'J2000 03:25:36.11 +30:44:19.50'
+    imsize: [725, 392]
+    source: 'pointings/L1448_pointings.pst'
+    status: initial_estimate
+  L1451:
+    phasecenter: 'J2000 03:25:05.78 +30:24:21.62'
+    imsize: [265, 206]
+    source: 'pointings/L1451_pointings.pst'
+    status: initial_estimate
+  L1455:
+    phasecenter: 'J2000 03:27:46.33 +30:12:08.54'
+    imsize: [399, 296]
+    source: 'pointings/L1455_pointings.pst'
+    status: initial_estimate
+  L1495-A:
+    phasecenter: 'J2000 04:18:33.05 +28:28:07.05'
+    imsize: [180, 357]
+    source: 'pointings/L1495-A_pointings.pst'
+    status: initial_estimate
+  L1495-B:
+    phasecenter: 'J2000 04:18:04.70 +28:06:21.11'
+    imsize: [240, 352]
+    source: 'pointings/L1495-B_pointings.pst'
+    status: initial_estimate
+  L1495-C:
+    phasecenter: 'J2000 04:19:46.98 +27:12:55.21'
+    imsize: [472, 531]
+    source: 'pointings/L1495-C_pointings.pst'
+    status: initial_estimate
+  L1495-D:
+    phasecenter: 'J2000 04:21:21.20 +26:59:52.80'
+    imsize: [232, 338]
+    source: 'pointings/L1495-D_pointings.pst'
+    status: initial_estimate
+  L1495-E:
+    phasecenter: 'J2000 04:27:46.79 +26:17:52.12'
+    imsize: [276, 265]
+    source: 'pointings/L1495-E_pointings.pst'
+    status: initial_estimate
+  L1495-F:
+    phasecenter: 'J2000 04:28:09.81 +26:20:45.92'
+    imsize: [227, 213]
+    source: 'pointings/L1495-F_pointings.pst'
+    status: initial_estimate
+  L1689A-North:
+    phasecenter: 'J2000 16:31:40.79 -24:49:58.46'
+    imsize: [233, 265]
+    source: 'pointings/L1689A-North_pointings.pst'
+    status: initial_estimate
+  L1689A-South:
+    phasecenter: 'J2000 16:31:58.55 -24:57:48.90'
+    imsize: [233, 219]
+    source: 'pointings/L1689A-South_pointings.pst'
+    status: initial_estimate
+  MWC297:
+    phasecenter: 'J2000 18:28:09.19 -03:47:25.61'
+    imsize: [206, 219]
+    source: 'pointings/MWC297_pointings.pst'
+    status: initial_estimate
+  NGC2023-North:
+    phasecenter: 'J2000 05:41:44.22 -01:55:12.85'
+    imsize: [233, 383]
+    source: 'pointings/NGC2023-North_pointings.pst'
+    status: initial_estimate
+  NGC2023-South:
+    phasecenter: 'J2000 05:41:31.04 -02:18:09.53'
+    imsize: [457, 508]
+    source: 'pointings/NGC2023-South_pointings.pst'
+    status: initial_estimate
+  Oph-B:
+    phasecenter: 'J2000 16:27:20.31 -24:28:09.70'
+    imsize: [543, 471]
+    source: 'pointings/Oph-B_pointings.pst'
+    status: initial_estimate
+  Oph-C_North:
+    phasecenter: 'J2000 16:26:57.47 -24:31:43.34'
+    imsize: [180, 173]
+    source: 'pointings/Oph-C_North_pointings.pst'
+    status: initial_estimate
+  Oph-C:
+    phasecenter: 'J2000 16:26:59.96 -24:34:30.50'
+    imsize: [233, 219]
+    source: 'pointings/Oph-C_pointings.pst'
+    status: initial_estimate
+  Oph-F:
+    phasecenter: 'J2000 16:27:25.10 -24:41:00.47'
+    imsize: [180, 173]
+    source: 'pointings/Oph-F_pointings.pst'
+    status: initial_estimate
+  Oph-I:
+    phasecenter: 'J2000 16:28:21.70 -24:36:26.77'
+    imsize: [180, 173]
+    source: 'pointings/Oph-I_pointings.pst'
+    status: initial_estimate
+  Per-emb-2:
+    phasecenter: 'J2000 03:32:18.05 +30:50:29.04'
+    imsize: [352, 358]
+    source: 'pointings/Per-emb-2_pointings.pst'
+    status: initial_estimate
+  TMC-1C:
+    phasecenter: 'J2000 04:41:32.35 +26:01:33.52'
+    imsize: [443, 394]
+    source: 'pointings/TMC-1C_pointings.pst'
+    status: initial_estimate
+

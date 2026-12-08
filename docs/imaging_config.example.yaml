@@ -1,0 +1,31 @@
+global:
+  cell: 1arcsec
+  weighting: natural
+  parallel: true
+  outframe: LSRK
+  pipeline_root: data/vla_pipeline
+  initial_rms: 0.003
+  clean_mask_sigma: 3
+
+sources:
+  IC348-SE:
+    imsize: [480, 480]
+    vlsr: 8.5
+
+lines:
+  NH3 (1,1):
+    channel_width: 0.2km/s
+    velocity_range: [-20, 20]
+    multiscale_scales: [0, 4, 12]
+  NH3 (2,2):
+    channel_width: 0.2km/s
+    velocity_range: [-20, 20]
+  CCS:
+    channel_width: 0.2km/s
+    velocity_range: [-20, 20]
+
+source_lines:
+  IC348-SE:NH3 (1,1):
+    line_free_channels: [0, 1, 2, 60, 61]
+    # Optional: overrides the default GAS filename lookup.
+    # gbt_input_cube: /path/to/custom_cube.fits

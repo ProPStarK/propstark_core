@@ -21,6 +21,9 @@ dependencies = [
     "radio-beam>=0.3",
     "scikit-image>=0.9",
     "scipy>=1.7",
+    "spectral-cube",
+    "casa-formats-io",
+    "reproject",
 ]
 dynamic = ["version"]
 classifiers = [
@@ -61,7 +64,7 @@ addopts = [
 [tool.coverage.run]
 branch = true
 source = ["propstark_core"]
-omit = ["tests/*"]
+omit = ["tests/*", "src/propstark_core/_version.py"]
 
 [tool.coverage.report]
 exclude_lines = [

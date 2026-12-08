@@ -1,0 +1,40 @@
+propstark_source,gas_region,notes
+B18-A,B18,Initial name-based mapping; confirm against GAS catalogue
+B18-B,B18,Initial name-based mapping; confirm against GAS catalogue
+B18-C,B18,Initial name-based mapping; confirm against GAS catalogue
+B18-D,B18,Initial name-based mapping; confirm against GAS catalogue
+B59,B59,Initial name-based mapping; confirm against GAS catalogue
+Barnard1,B1,Initial name-based mapping; confirm against GAS catalogue
+CrA_East,CrAeast,Initial name-based mapping; confirm against GAS catalogue
+CrA_West,CrAwest,Initial name-based mapping; confirm against GAS catalogue
+IC348-Main,IC348,Initial name-based mapping; confirm against GAS catalogue
+IC348-SE,IC348,Initial name-based mapping; confirm against GAS catalogue
+IRAS16293,L1689,Initial name-based mapping; confirm against GAS catalogue
+L1228,Cepheus_L1228,Initial name-based mapping; confirm against GAS catalogue
+L1251-A,Cepheus_L1251,Initial name-based mapping; confirm against GAS catalogue
+L1251-B,Cepheus_L1251,Initial name-based mapping; confirm against GAS catalogue
+L1448,L1448,Initial name-based mapping; confirm against GAS catalogue
+L1451,L1451,Initial name-based mapping; confirm against GAS catalogue
+L1455,L1455,Initial name-based mapping; confirm against GAS catalogue
+L1495-A,L1495-B218,Initial name-based mapping; confirm against GAS catalogue
+L1495-B,L1495-B218,Initial name-based mapping; confirm against GAS catalogue
+L1495-C,L1495-B218,Initial name-based mapping; confirm against GAS catalogue
+L1495-D,L1495-B218,Initial name-based mapping; confirm against GAS catalogue
+L1495-E,L1495-B218,Initial name-based mapping; confirm against GAS catalogue
+L1495-F,L1495-B218,Initial name-based mapping; confirm against GAS catalogue
+L1689A-North,L1689,Initial name-based mapping; confirm against GAS catalogue
+L1689A-South,L1689,Initial name-based mapping; confirm against GAS catalogue
+MWC297,Serpens_MWC297,Initial name-based mapping; confirm against GAS catalogue
+NGC2023-North,OrionB_NGC2023-2024,Initial name-based mapping; confirm against GAS catalogue
+NGC2023-South,OrionB_NGC2023-2024,Initial name-based mapping; confirm against GAS catalogue
+Oph-B,,Needs confirmation
+Oph-C_North,,Needs confirmation
+Oph-C,,Needs confirmation
+Oph-B,L1688,Default letter-to-region mapping; confirm against GAS catalogue
+Oph-C,L1688,Default letter-to-region mapping; confirm against GAS catalogue
+Oph-C_North,L1688,Default letter-to-region mapping; confirm against GAS catalogue
+Oph-F,L1688,Default letter-to-region mapping; confirm against GAS catalogue
+Oph-I,L1688,Default letter-to-region mapping; confirm against GAS catalogue
+Per-emb-2,B1,Initial name-based mapping; confirm against GAS catalogue
+TMC-1C,HC2,Initial name-based mapping; confirm against GAS catalogue
+

@@ -20,6 +20,38 @@ Install the package from a clone with:
 python -m pip install .
 ```
 
+## CASA requirement for imaging
+
+Only the VLA/GBT imaging workflow requires a separate CASA 6.7 installation.
+The archive, survey, pointing, plotting, and other regular-Python utilities do
+not require CASA. CASA is not installed automatically by `propstark-core` because it is a large,
+platform-specific scientific runtime and may be institution-managed on HPC
+systems.
+
+Install CASA 6.7 according to the
+[CASA modular-package instructions](https://casadocs.readthedocs.io/en/stable/notebooks/introduction.html#Modular-Packages),
+then install this package in the environment used for the surrounding Python
+workflow. CASA-dependent imaging tasks must run inside the CASA Python session;
+regular package utilities remain usable without CASA.
+
+The project currently targets CASA 6.7. Verify the CASA version before running
+imaging, especially on HPC systems or macOS hardware with platform-specific
+constraints.
+
+### Current minimal CASA components
+
+The current development environment uses these CASA components:
+
+```text
+casaconfig==1.5.0
+casatools==6.7.6.14
+casatasks==6.7.6.14
+casalogger==1.0.24
+```
+
+Keep the CASA installation limited to the components required by the imaging
+workflow unless additional CASA functionality is needed.
+
 ## Pointing plots
 
 `plot_pointings` plots VLA pointing footprints over a FITS integrated-intensity map.
@@ -45,6 +77,13 @@ axes, pointings = plot_pointings(
 The complete worked example remains in [pointings/image_overlay.ipynb](pointings/image_overlay.ipynb), ready to be included in future Read the Docs documentation.
 
 The scheduling-block list is included in installed distributions and can be read with `propstark_core.load_observations_csv()`.
+
+## Imaging documentation
+
+See [docs/imaging_workflow.md](docs/imaging_workflow.md) for the imaging
+configuration, data layout, CASA workflow, manifests, reruns, and current
+limitations. An example configuration is provided at
+[docs/imaging_config.example.yaml](docs/imaging_config.example.yaml).
 
 ## Survey progress
 Generate survey-progress figures with:
