@@ -9,7 +9,7 @@ from propstark_core.imaging_inventory import (
 
 def test_resolve_measurement_sets_finds_nested_inputs(tmp_path: Path) -> None:
     session = tmp_path / "archive-1"
-    ms = session / "calibrated" / "target.ms"
+    ms = session / "archive-1.ms"
     ms.mkdir(parents=True)
 
     result = resolve_measurement_sets(["archive-1"], tmp_path)

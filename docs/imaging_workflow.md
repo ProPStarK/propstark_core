@@ -52,13 +52,15 @@ configuration and manifest.
 
 The packaged `sb_list.csv` is used by default. Tests may supply an override.
 Pipeline data are resolved under the configured pipeline root using the
-`Archive File` value. Generated products should be kept separate from original
+`Archive File` value from `sb_list.csv`. The archive value is the filename
+stem; the expected Measurement Set is `<Archive File>.ms` inside a directory
+named `<Archive File>`. Generated products should be kept separate from original
 pipeline and GBT data:
 
 ```text
 data/
-  vla_pipeline/<Archive File>/
-  gbt_original/<source>/
+  vla_pipeline/<Archive File>/<Archive File>.ms
+  gbt_original/<GAS region>/
   imaging/<source>/<line>/
     manifest.yaml
     logs/
@@ -72,6 +74,12 @@ data/
 
 If no VLA Measurement Set is found for a source-line, the batch workflow warns
 and continues to the next line.
+
+For GAS/GBT inputs, use only files matching
+`<GAS region>_<line>_all_rebase3_trim.fits`. Moment-0, RMS, sigma, and
+parameter-cube products are auxiliary products, not the combination cube.
+An explicit source-line `input_cube` configuration override takes precedence
+over this default lookup and is recorded in the manifest.
 
 ## Processing stages
 

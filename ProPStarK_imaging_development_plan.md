@@ -135,6 +135,8 @@ The current reference scripts in `manual_scripts_ideas/` cover CASA imaging (`im
 - Avoid duplicating original GBT input cubes unnecessarily.
 - Convert prepared GBT data to Jy/beam for feathering and Jy/pixel for the model-image approach.
 - Match GBT inputs by names containing region and line. Multiple ProPStarK sources may intentionally reference the same GBT region image; represent this relationship explicitly in configuration and provenance.
+- For combination, select only `<GAS region>_<line>_all_rebase3_trim.fits`; moment-0, RMS, sigma, and parameter-cube products are auxiliary products.
+- Permit an explicit source-line GBT input-cube override; record whether the input was selected by override or by the default GAS filename.
 - Maintain an explicit source-to-GAS-region mapping file/table because multiple ProPStarK sources may map to the same GAS region.
 - The verified source-to-GAS mapping is stored in `pointings/propstark_to_gas_region.csv`.
 - By default, Oph lettered sources map to GAS region `L1688`.
@@ -192,9 +194,10 @@ Suggested layout (adapt to repository conventions and existing data organization
 ```text
 data/
   vla_pipeline/                 # Existing pipeline output; do not modify
-    <Archive File>/              # Identified by Archive File in packaged sb_list.csv
-  gbt_original/                 # Original GAS/GBT cubes, organized by source
-    <source>/
+    <Archive File>/              # Directory named from Archive File in packaged sb_list.csv
+      <Archive File>.ms          # Archive-provided Measurement Set
+  gbt_original/                 # Original GAS/GBT products, organized by GAS region
+    <GAS region>/
   imaging/
     <source>/
       <line>/
@@ -204,7 +207,7 @@ data/
         dirty/
         clean/
         masks/
-        gbt_prepared/
+  gbt_prepared/
         combination/
         fits/
 ```

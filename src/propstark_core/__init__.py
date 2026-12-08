@@ -36,7 +36,9 @@ from .gbt_preparation import (
     GbtPreparationConfig,
     GbtPreparationError,
     convert_brightness_unit,
+    find_gbt_combination_cube,
     prepare_gbt_cube,
+    resolve_gbt_input,
     validate_prepared_cube,
 )
 from .short_spacing import (
@@ -124,7 +126,9 @@ __all__ = [
     "export_casa_mask",
     "generate_mask",
     "convert_brightness_unit",
+    "find_gbt_combination_cube",
     "prepare_gbt_cube",
+    "resolve_gbt_input",
     "validate_prepared_cube",
     "run_model_feather",
     "run_sdintimaging",

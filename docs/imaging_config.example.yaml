@@ -27,3 +27,5 @@ lines:
 source_lines:
   IC348-SE:NH3 (1,1):
     line_free_channels: [0, 1, 2, 60, 61]
+    # Optional: overrides the default GAS filename lookup.
+    # gbt_input_cube: /path/to/custom_cube.fits

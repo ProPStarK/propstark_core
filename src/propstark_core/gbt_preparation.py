@@ -13,6 +13,33 @@ class GbtPreparationError(ValueError):
     """Raised when a prepared GBT cube is not suitable for combination."""
 
 
+def find_gbt_combination_cube(root: str | Path, gas_region: str, line: str) -> Path:
+    """Find the GAS cube reserved for short-spacing combination."""
+    root = Path(root)
+    expected = root / f"{gas_region}_{line}_all_rebase3_trim.fits"
+    if expected.is_file():
+        return expected
+    raise FileNotFoundError(
+        f"No GAS combination cube found for region={gas_region!r}, line={line!r}: {expected}"
+    )
+
+
+def resolve_gbt_input(
+    root: str | Path,
+    gas_region: str,
+    line: str,
+    *,
+    explicit_path: str | Path | None = None,
+) -> tuple[Path, str]:
+    """Resolve an explicit GBT override before the default GAS filename."""
+    if explicit_path is not None:
+        path = Path(explicit_path)
+        if not path.is_file():
+            raise FileNotFoundError(f"Configured GBT override does not exist: {path}")
+        return path, "explicit_override"
+    return find_gbt_combination_cube(root, gas_region, line), "default_gas_filename"
+
+
 @dataclass(frozen=True)
 class GbtPreparationConfig:
     source: str
@@ -22,6 +49,7 @@ class GbtPreparationConfig:
     output_directory: Path
     input_path: Path
     preserve_original: bool = True
+    input_selection_method: str = "default_gas_filename"
 
 
 def convert_brightness_unit(value: Any, from_unit: str, to_unit: str) -> Any:
@@ -76,4 +104,5 @@ def prepare_gbt_cube(
         "input_path": str(config.input_path),
         "output_path": str(output_path),
         "preserve_original": config.preserve_original,
+        "input_selection_method": config.input_selection_method,
     }

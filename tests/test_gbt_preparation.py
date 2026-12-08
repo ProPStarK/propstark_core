@@ -7,6 +7,8 @@ from propstark_core.gbt_preparation import (
     GbtPreparationConfig,
     GbtPreparationError,
     convert_brightness_unit,
+    find_gbt_combination_cube,
+    resolve_gbt_input,
     prepare_gbt_cube,
     validate_prepared_cube,
 )
@@ -19,6 +21,21 @@ def test_validate_prepared_cube_requires_combination_metadata() -> None:
 
 def test_convert_brightness_unit() -> None:
     assert convert_brightness_unit(2.0, "Jy", "mJy") == pytest.approx(2000.0)
+
+
+def test_find_gbt_combination_cube_excludes_auxiliary_products(tmp_path: Path) -> None:
+    target = tmp_path / "B1_NH3_11_all_rebase3_trim.fits"
+    target.touch()
+    (tmp_path / "B1_NH3_11_all_rebase3_mom0_QA_trim.fits").touch()
+    assert find_gbt_combination_cube(tmp_path, "B1", "NH3_11") == target
+
+
+def test_gbt_override_has_precedence(tmp_path: Path) -> None:
+    override = tmp_path / "custom.fits"
+    override.touch()
+    path, method = resolve_gbt_input(tmp_path, "B1", "NH3_11", explicit_path=override)
+    assert path == override
+    assert method == "explicit_override"
 
 
 def test_prepare_gbt_cube_runs_all_stages(tmp_path: Path) -> None:

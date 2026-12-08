@@ -26,14 +26,14 @@ class SourceLineInventory:
 def resolve_measurement_sets(
     archive_files: list[str] | tuple[str, ...], pipeline_root: str | Path
 ) -> tuple[Path, ...]:
-    """Find calibrated Measurement Sets under archive-file directories."""
+    """Find archive-provided Measurement Sets under their pipeline directories."""
     root = Path(pipeline_root)
     matches: list[Path] = []
     for archive_file in archive_files:
         session = root / archive_file
-        if not session.is_dir():
-            continue
-        matches.extend(sorted(path for path in session.rglob("*.ms") if path.is_dir()))
+        measurement_set = session / f"{archive_file}.ms"
+        if measurement_set.is_dir():
+            matches.append(measurement_set)
     return tuple(dict.fromkeys(matches))
 
 
